@@ -1,0 +1,6 @@
+// tenta a internet primeiro; sem internet usa a cópia guardada
+const C='custoslog-v3',A=["./", "app.js", "config.js", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "index.html", "manifest.webmanifest", "nuvem.js", "vendor/fonts.css", "vendor/html2canvas.js", "vendor/ibm-plex-sans-latin-400-normal.woff2", "vendor/ibm-plex-sans-latin-500-normal.woff2", "vendor/ibm-plex-sans-latin-600-normal.woff2", "vendor/jetbrains-mono-latin-500-normal.woff2", "vendor/jetbrains-mono-latin-700-normal.woff2", "vendor/jspdf.js", "vendor/pdf.js", "vendor/pdf.worker.js", "vendor/space-grotesk-latin-400-normal.woff2", "vendor/space-grotesk-latin-500-normal.woff2", "vendor/space-grotesk-latin-600-normal.woff2", "vendor/space-grotesk-latin-700-normal.woff2", "vendor/supabase.js", "vendor/xlsx.js"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+e.respondWith(fetch(r,{cache:'no-cache'}).then(x=>{if(x.ok){const y=x.clone();caches.open(C).then(c=>c.put(r,y))}return x}).catch(()=>caches.match(r,{ignoreSearch:true})))});
